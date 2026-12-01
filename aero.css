@@ -1,0 +1,673 @@
+/*
+ * Aero — Windows Vista skeuomorphic layer for VS Code.
+ * Glass frame, Explorer selection, IE7 tabs, command bar, black glass taskbar.
+ * Load with "Custom CSS and JS Loader" (be5invis.vscode-custom-css).
+ */
+
+:root {
+  /* Aero glass: gloss band + diagonal streaks + sky-blue tint */
+  --aero-glass:
+    linear-gradient(rgba(255,255,255,.50) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    repeating-linear-gradient(115deg,
+      rgba(255,255,255,0) 0 60px, rgba(255,255,255,.09) 60px 95px,
+      rgba(255,255,255,0) 95px 150px, rgba(255,255,255,.05) 150px 170px, rgba(255,255,255,0) 170px 240px),
+    linear-gradient(#77A6D3, #4B7DB0);
+  --aero-glass-v:
+    linear-gradient(90deg, rgba(255,255,255,.30), rgba(255,255,255,.08) 60%, rgba(255,255,255,.18)),
+    repeating-linear-gradient(160deg,
+      rgba(255,255,255,0) 0 50px, rgba(255,255,255,.08) 50px 80px, rgba(255,255,255,0) 80px 160px),
+    linear-gradient(#6E9DCB, #3F6E9F);
+  /* Explorer command bar (dark glossy blue) */
+  --aero-cmdbar: linear-gradient(#6C8CAA 0%, #46698C 48%, #2A4C6E 52%, #355A7D 100%);
+  /* Vista Explorer selection */
+  --sel: linear-gradient(#DCEBFC, #C1DBFC);
+  --sel-border: #7DA2CE;
+  --sel-idle: linear-gradient(#F8F8F8, #E5E5E5);
+  --sel-idle-border: #D9D9D9;
+  --hover: linear-gradient(#FAFBFD, #EBF3FD);
+  --hover-border: #B8D6FB;
+  /* Vista push button */
+  --btn: linear-gradient(#F2F2F2 0%, #EBEBEB 49%, #DDDDDD 50%, #CFCFCF 100%);
+  --btn-hover: linear-gradient(#EAF6FD 0%, #D9F0FC 49%, #BEE6FD 50%, #A7D9F5 100%);
+  --btn-press: linear-gradient(#E5F4FC 0%, #C4E5F6 49%, #98D1EF 50%, #68B3DB 100%);
+}
+
+/* ---------- Title bar: Aero glass, glowing caption text ---------- */
+.monaco-workbench .part.titlebar {
+  background: var(--aero-glass) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(255,255,255,.25);
+}
+.monaco-workbench .part.titlebar .window-title,
+.monaco-workbench .part.titlebar .action-label {
+  color: #000 !important;
+  text-shadow: 0 0 6px #fff, 0 0 10px #fff, 0 0 2px #fff;
+}
+
+/* ---------- Activity bar: vertical glass ---------- */
+.monaco-workbench .part.activitybar {
+  background: var(--aero-glass-v) !important;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.35);
+}
+/* Active / hover: glowing glass button like the Vista taskbar */
+.monaco-workbench .activitybar .action-item .active-item-indicator {
+  display: block !important;
+  inset: 4px 5px !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 4px;
+  z-index: 0 !important;
+}
+.monaco-workbench .activitybar .action-item:hover .active-item-indicator {
+  background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.10) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.12));
+  box-shadow: 0 0 0 1px rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.25);
+}
+.monaco-workbench .activitybar .action-item.checked .active-item-indicator {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(140,215,255,.75), rgba(140,215,255,0) 70%),
+    linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.15) 50%, rgba(255,255,255,.02) 51%, rgba(255,255,255,.15));
+  box-shadow:
+    0 0 0 1px rgba(0,30,60,.55),
+    inset 0 0 0 1px rgba(255,255,255,.55),
+    0 0 8px rgba(160,220,255,.6);
+}
+.monaco-workbench .activitybar .action-item .active-item-indicator::before {
+  display: none !important;
+}
+.monaco-workbench .activitybar .badge .badge-content {
+  background: radial-gradient(circle at 50% 30%, #FF8A80, #E81123 70%) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ---------- Sidebar: Explorer navigation pane ---------- */
+.monaco-workbench .part.sidebar {
+  background: linear-gradient(90deg, #F7FAFD, #EDF3FA) !important;
+}
+/* "EXPLORER" title = Vista command bar */
+.monaco-workbench .part.sidebar > .composite.title,
+.monaco-workbench .part.auxiliarybar > .composite.title {
+  background: var(--aero-cmdbar) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  border-bottom: 1px solid #1B3550;
+}
+.monaco-workbench .part.sidebar > .composite.title .title-label h2,
+.monaco-workbench .part.sidebar > .composite.title .action-label,
+.monaco-workbench .part.auxiliarybar > .composite.title .title-label h2,
+.monaco-workbench .part.auxiliarybar > .composite.title .action-label {
+  color: #fff !important;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.45);
+}
+/* Section headers = Vista column header / details pane strip */
+.monaco-workbench .part.sidebar .monaco-pane-view .pane > .pane-header,
+.monaco-workbench .part.auxiliarybar .monaco-pane-view .pane > .pane-header {
+  background: linear-gradient(#FFFFFF 0%, #F2F6FB 50%, #E5EDF7 51%, #EEF3FA 100%) !important;
+  border-top: 1px solid #D5DFEB !important;
+  border-bottom: 1px solid #C5D5E9;
+  color: #1E395B !important;
+  font-weight: 600;
+}
+
+/* Explorer selection: rounded, bordered, soft blue gradient */
+.monaco-workbench .part.sidebar .monaco-list .monaco-list-row,
+.monaco-workbench .part.auxiliarybar .monaco-list .monaco-list-row,
+.monaco-workbench .quick-input-list .monaco-list-row,
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row {
+  left: 3px;
+  width: calc(100% - 6px) !important;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+.monaco-workbench .monaco-list .monaco-list-row:hover:not(.selected) {
+  background: var(--hover) !important;
+  border-color: var(--hover-border) !important;
+}
+.monaco-workbench .monaco-list:focus .monaco-list-row.selected,
+.monaco-workbench .monaco-list .monaco-list-row.selected.focused,
+.monaco-workbench .quick-input-list .monaco-list-row.focused,
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row.focused {
+  background: var(--sel) !important;
+  border-color: var(--sel-border) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+  outline: none !important;
+}
+.monaco-workbench .monaco-list:not(:focus) .monaco-list-row.selected:not(.focused) {
+  background: var(--sel-idle) !important;
+  border-color: var(--sel-idle-border) !important;
+}
+.monaco-workbench .monaco-list:focus .monaco-list-row.focused:not(.selected) {
+  outline: none !important;
+  border-color: var(--hover-border) !important;
+}
+
+/* ---------- Editor tabs: IE7 tabs on light glass ---------- */
+.monaco-workbench .part.editor > .content .editor-group-container > .title {
+  background:
+    linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,.25) 50%, rgba(255,255,255,0) 52%),
+    linear-gradient(#D5E3F2, #B9CFE8) !important;
+}
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-and-actions-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .editor-actions {
+  background: transparent !important;
+}
+.monaco-workbench .tabs-container > .tab {
+  margin: 5px 0 0 2px;
+  border: 1px solid #7F9DB9 !important;
+  border-bottom: none !important;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.45) 50%, rgba(255,255,255,.25) 51%, rgba(255,255,255,.5)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 1px 0 0 rgba(255,255,255,.5);
+}
+.monaco-workbench .tabs-container > .tab:first-child {
+  margin-left: 6px;
+}
+.monaco-workbench .tabs-container > .tab:not(.active):hover {
+  background: linear-gradient(#F4FAFE, #E1F1FC 50%, #CFE9FB 51%, #E6F4FD) !important;
+  border-color: #3C7FB1 !important;
+}
+.monaco-workbench .tabs-container > .tab.active {
+  background: linear-gradient(#FFFFFF, #F4F8FC) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 -1px 3px rgba(255,255,255,.8);
+}
+/* Address bar look for breadcrumbs */
+.monaco-workbench .part.editor .breadcrumbs-below-tabs {
+  border-bottom: 1px solid #C5D5E9;
+  background: linear-gradient(#FFFFFF, #F6F9FC) !important;
+}
+
+/* ---------- Buttons: Vista push buttons ---------- */
+.monaco-workbench .monaco-button.monaco-text-button,
+.monaco-workbench .monaco-button-dropdown .monaco-button {
+  border: 1px solid #707070 !important;
+  border-radius: 3px !important;
+  background: var(--btn) !important;
+  color: #000 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.monaco-workbench .monaco-button.monaco-text-button:not(.secondary) {
+  border-color: #3C7FB1 !important;  /* default button glow */
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 0 3px rgba(60,127,177,.6);
+}
+.monaco-workbench .monaco-button.monaco-text-button:hover,
+.monaco-workbench .monaco-button-dropdown .monaco-button:hover {
+  border-color: #3C7FB1 !important;
+  background: var(--btn-hover) !important;
+}
+.monaco-workbench .monaco-button.monaco-text-button:active {
+  border-color: #2C628B !important;
+  background: var(--btn-press) !important;
+}
+
+/* ---------- Inputs: Vista text boxes ---------- */
+.monaco-workbench .monaco-inputbox {
+  border-radius: 2px;
+  border-color: #E2E3EA #DBDFE6 #E3E9EF !important;
+  border-top-color: #ABADB3 !important;
+}
+.monaco-workbench .monaco-inputbox.synthetic-focus,
+.monaco-workbench .monaco-inputbox:focus-within {
+  border-color: #B5CFE7 #B5CFE7 #C5DAED !important;
+  border-top-color: #3D7BAD !important;
+  outline: none !important;
+}
+
+/* ---------- Command center: Vista search box on glass ---------- */
+.monaco-workbench .part.titlebar .command-center .action-item.command-center-center {
+  border-radius: 2px !important;
+  background: rgba(255,255,255,.88) !important;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,.2), 0 0 0 1px rgba(255,255,255,.35) !important;
+}
+.monaco-workbench .part.titlebar .command-center .action-item.command-center-center .action-label {
+  text-shadow: none !important;
+  font-style: italic;
+}
+
+/* ---------- Scrollbars: Vista ---------- */
+.monaco-scrollable-element > .scrollbar.vertical {
+  background: linear-gradient(90deg, #E6E6E6, #F5F5F5 30%, #F5F5F5 70%, #E6E6E6) !important;
+}
+.monaco-scrollable-element > .scrollbar.horizontal {
+  background: linear-gradient(#E6E6E6, #F5F5F5 30%, #F5F5F5 70%, #E6E6E6) !important;
+}
+.monaco-scrollable-element > .scrollbar > .slider {
+  border: 1px solid #9B9B9B;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.monaco-scrollable-element > .scrollbar.vertical > .slider {
+  background:
+    repeating-linear-gradient(#9B9B9B 0 1px, #fff 1px 2px, transparent 2px 3px) center / 7px 8px no-repeat,
+    linear-gradient(90deg, #F3F3F3, #E8E8E8 50%, #D6D6D6 51%, #E4E4E4) !important;
+}
+.monaco-scrollable-element > .scrollbar.horizontal > .slider {
+  background:
+    repeating-linear-gradient(90deg, #9B9B9B 0 1px, #fff 1px 2px, transparent 2px 3px) center / 8px 7px no-repeat,
+    linear-gradient(#F3F3F3, #E8E8E8 50%, #D6D6D6 51%, #E4E4E4) !important;
+}
+.monaco-scrollable-element > .scrollbar.vertical > .slider:hover,
+.monaco-scrollable-element > .scrollbar.vertical > .slider.active {
+  border-color: #3C7FB1;
+  background:
+    repeating-linear-gradient(#3C7FB1 0 1px, #fff 1px 2px, transparent 2px 3px) center / 7px 8px no-repeat,
+    linear-gradient(90deg, #E3F4FC, #D6EEFB 50%, #A9DBF6 51%, #BCE5FC) !important;
+}
+.monaco-scrollable-element > .scrollbar.horizontal > .slider:hover,
+.monaco-scrollable-element > .scrollbar.horizontal > .slider.active {
+  border-color: #3C7FB1;
+  background:
+    repeating-linear-gradient(90deg, #3C7FB1 0 1px, #fff 1px 2px, transparent 2px 3px) center / 8px 7px no-repeat,
+    linear-gradient(#E3F4FC, #D6EEFB 50%, #A9DBF6 51%, #BCE5FC) !important;
+}
+
+/* ---------- Panel: command bar title, console terminal ---------- */
+.monaco-workbench .part.panel > .title {
+  background: var(--aero-cmdbar) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  border-bottom: 1px solid #1B3550;
+}
+.monaco-workbench .part.panel > .title .action-label {
+  color: #fff !important;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.45);
+}
+.monaco-workbench .part.panel > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item {
+  margin: 0 1px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+.monaco-workbench .part.panel > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label {
+  padding: 0 10px !important;
+  background: transparent !important;
+}
+.monaco-workbench .part.panel > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover,
+.monaco-workbench .part.panel > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked {
+  border-color: rgba(255,255,255,.45);
+  background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.12) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.12));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 0 1px rgba(0,0,0,.35);
+}
+.monaco-workbench .part.panel > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(140,215,255,.55), rgba(140,215,255,0) 75%),
+    linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.15) 50%, rgba(255,255,255,.02) 51%, rgba(255,255,255,.15));
+}
+.monaco-workbench .part.panel > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .active-item-indicator {
+  display: none !important;
+}
+
+/* ---------- Status bar: black glass taskbar ---------- */
+.monaco-workbench .part.statusbar {
+  background:
+    linear-gradient(rgba(255,255,255,.20), rgba(255,255,255,.07) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.04)),
+    linear-gradient(#2A2A2A, #0A0A0A) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+.monaco-workbench .part.statusbar .statusbar-item a:hover,
+.monaco-workbench .part.statusbar .statusbar-item .statusbar-item-label:hover {
+  background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.10) 50%, rgba(255,255,255,.02) 51%, rgba(255,255,255,.10)) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+  border-radius: 2px;
+}
+
+/* ---------- Progress bar: Vista green with shine ---------- */
+.monaco-progress-container .progress-bit {
+  height: 4px !important;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)),
+    linear-gradient(#B7F5A8, #4FD63A 50%, #22B21A 51%, #5EE04A) !important;
+}
+
+/* ---------- Menus: Vista context menu ---------- */
+.monaco-menu-container .monaco-menu {
+  border-radius: 0 !important;
+  border: 1px solid #979797 !important;
+  box-shadow: 2px 2px 3px rgba(0,0,0,.35) !important;
+  background:
+    linear-gradient(90deg, transparent 27px, #E2E3E3 27px 28px, #FFFFFF 28px 29px, transparent 29px),
+    #F0F0F0 !important;
+}
+.monaco-menu .monaco-action-bar.vertical .action-item.focused > .action-menu-item,
+.monaco-menu .monaco-action-bar.vertical .action-item:hover > .action-menu-item {
+  border-radius: 3px;
+  border: 1px solid #A8D8EB !important;
+  background: linear-gradient(#F2F8FD, #DCECFC) !important;
+  color: #000 !important;
+}
+
+/* ---------- Tooltips / hovers / suggest: Vista tooltip ---------- */
+.monaco-editor .monaco-hover,
+.monaco-workbench .monaco-hover,
+.monaco-editor .suggest-widget,
+.monaco-workbench .notification-toast {
+  border-radius: 3px !important;
+  border: 1px solid #767676 !important;
+  background: linear-gradient(#FFFFFF, #E4E5F0) !important;
+  box-shadow: 2px 2px 4px rgba(0,0,0,.3) !important;
+}
+.monaco-editor .suggest-widget {
+  background: #FFFFFF !important;
+}
+
+/* ---------- Quick open: Vista dialog with glass caption ---------- */
+.monaco-workbench .quick-input-widget {
+  border-radius: 6px !important;
+  border: 1px solid #3C5A7A !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.5) inset, 0 8px 24px rgba(0,0,0,.4) !important;
+  overflow: hidden;
+}
+.monaco-workbench .quick-input-titlebar,
+.monaco-workbench .quick-input-header {
+  background: var(--aero-glass) !important;
+}
+.monaco-workbench .quick-input-titlebar .quick-input-title {
+  color: #000;
+  text-shadow: 0 0 6px #fff, 0 0 10px #fff;
+}
+
+/* ---------- Segoe UI (embedded in aero-icons.css as "Aero Segoe UI") ---------- */
+.monaco-workbench,
+.monaco-workbench.mac,
+.monaco-workbench .monaco-hover,
+.monaco-workbench .rendered-markdown,
+.monaco-workbench .settings-editor,
+.monaco-workbench .extension-editor,
+.monaco-workbench .welcomePageContainer,
+.monaco-workbench .quick-input-widget,
+.monaco-menu-container,
+.context-view {
+  font-family: "Aero Segoe UI", "Segoe UI", -apple-system, sans-serif !important;
+}
+/* Vista UI ran at 9pt Segoe UI; a touch larger reads better on Retina */
+.monaco-workbench .part.sidebar .monaco-list-row,
+.monaco-workbench .part.statusbar,
+.monaco-workbench .tabs-container > .tab {
+  font-size: 13px;
+  letter-spacing: 0.1px;
+}
+
+/* ---------- Polish pass 1 ---------- */
+/* Command bar titles: every icon and label white */
+.monaco-workbench .part.panel > .title .codicon,
+.monaco-workbench .part.panel > .title .action-label,
+.monaco-workbench .part.panel > .title .action-item.checked .action-label,
+.monaco-workbench .part.panel > .title .monaco-dropdown .action-label,
+.monaco-workbench .part.panel > .title .single-terminal-tab,
+.monaco-workbench .part.panel > .title .single-terminal-tab *,
+.monaco-workbench .part.sidebar > .composite.title .codicon,
+.monaco-workbench .part.auxiliarybar > .composite.title .codicon {
+  color: #FFFFFF !important;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.45);
+}
+.monaco-workbench .part.panel > .title .title-actions .action-label:hover,
+.monaco-workbench .part.sidebar > .composite.title .title-actions .action-label:hover {
+  background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.12) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.12)) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), 0 0 0 1px rgba(0,0,0,.3);
+  border-radius: 3px;
+}
+
+/* Taskbar flash button: orange glass, not flat gold */
+.monaco-workbench .part.statusbar .statusbar-item.warning-kind,
+.monaco-workbench .part.statusbar .statusbar-item.error-kind,
+.monaco-workbench .part.statusbar .statusbar-item.prominent-kind {
+  background-image: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.08) 50%, rgba(0,0,0,0) 51%, rgba(255,255,255,.1)) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 0 0 1px rgba(0,0,0,.6);
+  border-radius: 2px;
+}
+
+/* Terminal tab list beside the console: dark, like the console */
+.monaco-workbench .pane-body.integrated-terminal .tabs-container,
+.monaco-workbench .pane-body.integrated-terminal .tabs-list-container,
+.monaco-workbench .pane-body.integrated-terminal .terminal-tabs-entry {
+  background: #0F0F0F !important;
+}
+.monaco-workbench .pane-body.integrated-terminal .tabs-list .monaco-list-row {
+  color: #C0C0C0 !important;
+}
+.monaco-workbench .pane-body.integrated-terminal .tabs-list .monaco-list-row.selected,
+.monaco-workbench .pane-body.integrated-terminal .tabs-list .monaco-list-row:hover {
+  background: linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,.08) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.08)) !important;
+  border-color: rgba(255,255,255,.35) !important;
+  color: #FFFFFF !important;
+}
+.monaco-workbench .pane-body.integrated-terminal .terminal-split-pane + .terminal-split-pane,
+.monaco-workbench .pane-body.integrated-terminal .split-view-view + .split-view-view {
+  border-left-color: #3A3A3A !important;
+}
+
+/* ---------- Title bar search / agent pill: white Vista search box ---------- */
+.modern-ui.monaco-workbench .part.titlebar .agent-status-pill,
+.modern-ui.monaco-workbench .part.titlebar .agent-status-pill .agent-status-input-area,
+.modern-ui.monaco-workbench .part.titlebar .agent-status-command-center-toolbar,
+.modern-ui.monaco-workbench .part.titlebar .agent-status-badge-section:not(.filtered),
+.monaco-workbench .part.titlebar .agent-status-pill,
+.monaco-workbench .part.titlebar .agent-status-pill .agent-status-input-area {
+  background-color: #FFFFFF !important;
+}
+.monaco-workbench .part.titlebar .agent-status-pill {
+  border: 1px solid #3C5A7A !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,.15), 0 0 0 1px rgba(255,255,255,.4) !important;
+}
+.monaco-workbench .part.titlebar .agent-status-pill:hover,
+.monaco-workbench .part.titlebar .agent-status-pill .agent-status-input-area:hover {
+  background-color: #FFFFFF !important;
+  border-color: #3D7BAD !important;
+}
+.monaco-workbench .part.titlebar .agent-status-pill,
+.monaco-workbench .part.titlebar .agent-status-pill *,
+.monaco-workbench .part.titlebar .agent-status-pill .codicon {
+  color: #1E395B !important;
+  text-shadow: none !important;
+}
+.monaco-workbench .part.titlebar .agent-status-pill .agent-status-label {
+  color: #6D6D6D !important;
+  font-style: italic;
+}
+
+/* Active tab labels: editor = black on white, panel = white on glass */
+.monaco-workbench .part.editor .tabs-container > .tab.active .label-name,
+.monaco-workbench .part.editor .tabs-container > .tab.active .monaco-icon-label-container * {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+.monaco-workbench .part.panel > .title .action-item.checked .action-label {
+  color: #FFFFFF !important;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.5), 0 0 6px rgba(140,215,255,.8) !important;
+}
+
+/* =====================================================================
+   Activity bar on top ("workbench.activityBar.location": "top"):
+   Office 2007 ribbon strip — blue gradient, gold hover, orange pressed.
+   Scoped with :has() so the classic side layout keeps its command bar.
+   ===================================================================== */
+.monaco-workbench .part.sidebar > .composite.title:has(> .composite-bar-container),
+.monaco-workbench .part.auxiliarybar > .composite.title:has(> .composite-bar-container) {
+  background: linear-gradient(#E3EFFF 0%, #D6E5F8 45%, #C3D9F5 50%, #CFE0F7 100%) !important;
+  border-bottom: 1px solid #8DB2E3 !important;
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(255,255,255,.6);
+}
+/* Icons/labels dark on the light ribbon (overrides the white command-bar rule) */
+.monaco-workbench .part.sidebar > .composite.title:has(> .composite-bar-container) .codicon,
+.monaco-workbench .part.sidebar > .composite.title:has(> .composite-bar-container) .action-label,
+.monaco-workbench .part.auxiliarybar > .composite.title:has(> .composite-bar-container) .codicon,
+.monaco-workbench .part.auxiliarybar > .composite.title:has(> .composite-bar-container) .action-label {
+  color: #15428B !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.8) !important;
+}
+/* Ribbon buttons */
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item,
+.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item {
+  height: 32px !important;
+  margin: 1px 1px 0;
+  padding: 0 !important;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label,
+.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .action-label {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background-size: 24px 24px !important;
+  background-position: center !important;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
+}
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover,
+.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item:hover {
+  border-color: #DBCE99;
+  background: linear-gradient(#FFFDEE 0%, #FFF3C3 40%, #FFE48F 41%, #FFF0B4 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked,
+.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked {
+  border-color: #C2A47A;
+  background: linear-gradient(#FDDFA6 0%, #FCC77A 40%, #FAA94A 41%, #FDD48E 100%) !important;
+  box-shadow: inset 0 1px 2px rgba(120,70,0,.35);
+}
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .active-item-indicator,
+.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item .active-item-indicator {
+  display: none !important;
+}
+/* Global actions (accounts, manage) at the strip's end: same buttons */
+.monaco-workbench .part.sidebar > .title .global-actions .action-item,
+.monaco-workbench .part.sidebar > .title .title-actions .action-item {
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.monaco-workbench .part.sidebar > .title .global-actions .action-item:hover,
+.monaco-workbench .part.sidebar > .title:has(> .composite-bar-container) .title-actions .action-item:hover {
+  border-color: #DBCE99;
+  background: linear-gradient(#FFFDEE 0%, #FFF3C3 40%, #FFE48F 41%, #FFF0B4 100%);
+}
+.monaco-workbench .part.sidebar > .title .global-actions .action-label {
+  width: 26px !important;
+  height: 26px !important;
+  background-size: 22px 22px !important;
+}
+/* Small badge, Office-style */
+.monaco-workbench .part.sidebar > .title .composite-bar .badge .badge-content {
+  background: radial-gradient(circle at 50% 30%, #FF8A80, #E81123 70%) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+/* =====================================================================
+   Top ribbon (aero-ribbon.js) in the window title bar — Office 2007:
+   round Office orb + text tabs; the active tab is a raised light tab that
+   sits on the bottom edge of the title bar. Pair with
+   "workbench.activityBar.location": "hidden".
+   ===================================================================== */
+/* Let the tabs take their natural width; the search pill shrinks instead */
+.monaco-workbench .part.titlebar > .titlebar-container.has-center > .titlebar-left:has(#aero-ribbon:not(.aero-ribbon-off)) {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  min-width: 0;
+  overflow: hidden;
+}
+.monaco-workbench .part.titlebar > .titlebar-container.has-center:has(#aero-ribbon:not(.aero-ribbon-off)) > .titlebar-center {
+  flex: 1 1 260px !important;
+  max-width: none !important;
+  width: auto !important;
+  min-width: 180px !important;
+}
+#aero-ribbon {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  min-width: 0;
+  /* VS Code covers the title bar with an absolute .titlebar-drag-region;
+     sit above it like VS Code's own title bar controls (z-index 2500) */
+  position: relative;
+  z-index: 2500;
+  -webkit-app-region: no-drag;
+}
+/* Title bar is a window-drag region; buttons must opt out or clicks drag the window */
+#aero-ribbon .aero-ribbon-orb,
+#aero-ribbon .aero-ribbon-tab {
+  -webkit-app-region: no-drag !important;
+  pointer-events: auto !important;
+}
+/* Office orb: glossy round button with four coloured panes */
+#aero-ribbon .aero-ribbon-orb {
+  position: relative;
+  align-self: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  border-radius: 50%;
+  border: 1px solid #3A5F8F;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 22%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+    radial-gradient(circle at 50% 70%, #F4F9FF, #C9DDF4 60%, #7FA7D6);
+  box-shadow: 0 1px 3px rgba(0,0,0,.45), inset 0 -2px 4px rgba(170,220,255,.6);
+  cursor: pointer;
+}
+/* VS Code logo (inlined into aero-icons.css by build.py) with a gloss on top */
+#aero-ribbon .aero-ribbon-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
+}
+#aero-ribbon .aero-ribbon-orb::before {
+  content: "";
+  position: absolute;
+  left: 3px; right: 3px; top: 1px; height: 45%;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.08));
+  z-index: 1;
+  pointer-events: none;
+}
+#aero-ribbon .aero-ribbon-orb:hover {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 22%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+    radial-gradient(circle at 50% 75%, #FFE08A, #F2A33A 65%, #C2701A);
+  border-color: #A8661E;
+}
+/* Tabs */
+#aero-ribbon .aero-ribbon-tabs {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+#aero-ribbon .aero-ribbon-tail {
+  margin-left: 10px;
+}
+#aero-ribbon .aero-ribbon-tab {
+  flex: 0 0 auto;
+  height: 22px;
+  line-height: 21px;
+  padding: 0 9px;
+  margin: 0 1px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  font-size: 12px;
+  color: #15428B;
+  white-space: nowrap;
+  text-shadow: 0 0 6px #fff, 0 0 3px #fff;
+  cursor: pointer;
+}
+#aero-ribbon .aero-ribbon-tab:hover:not(.checked) {
+  border-color: rgba(255,255,255,.75) rgba(255,255,255,.75) transparent;
+  background: linear-gradient(rgba(255,255,255,.55), rgba(255,240,190,.45) 70%, rgba(255,214,120,.55));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+#aero-ribbon .aero-ribbon-tab.checked {
+  height: 24px;
+  border-color: #8DB2E3;
+  background: linear-gradient(#FFFFFF 0%, #F1F6FD 55%, #DDE8F8 100%);
+  color: #15428B;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 -1px 3px rgba(255,255,255,.7);
+  position: relative;
+  z-index: 1;
+}
+/* Title bar bottom edge = top line of the ribbon body (tabs sit on it) */
+.monaco-workbench .part.titlebar:has(#aero-ribbon:not(.aero-ribbon-off)) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 #8DB2E3 !important;
+}
+

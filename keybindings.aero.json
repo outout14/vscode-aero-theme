@@ -1,0 +1,62 @@
+[
+  {
+    "key": "ctrl+shift+alt+cmd+f1",
+    "command": "workbench.view.explorer"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f2",
+    "command": "workbench.view.search"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f3",
+    "command": "workbench.view.scm"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f4",
+    "command": "workbench.view.debug"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f5",
+    "command": "workbench.view.extensions"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f6",
+    "command": "workbench.view.remote"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f7",
+    "command": "workbench.view.extension.claude-sidebar"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f8",
+    "command": "workbench.view.extension.containersView"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f9",
+    "command": "workbench.view.extension.github-cweijan-mysql"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f10",
+    "command": "workbench.view.extension.postgres-explorer"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f11",
+    "command": "workbench.view.extension.python"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f12",
+    "command": "workbench.view.extension.terraform"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f13",
+    "command": "workbench.view.extension.terraform-cloud"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f14",
+    "command": "workbench.action.showCommands"
+  },
+  {
+    "key": "ctrl+shift+alt+cmd+f15",
+    "command": "workbench.action.toggleSidebarVisibility"
+  }
+]

@@ -1,0 +1,8 @@
+# Local-only assets (Microsoft-licensed material) — see README "Missing resources"
+__pycache__/
+fonts/
+font.zip
+aero-icons.css
+icons/vista/
+icons/vscode.png
+fileicons/*.png

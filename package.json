@@ -1,0 +1,17 @@
+{
+  "name": "aero-theme",
+  "displayName": "Aero",
+  "description": "Windows Vista Aero skeuomorphic theme: glass frame, Explorer selection, IE7 tabs, black glass taskbar, Vista icons.",
+  "version": "0.1.0",
+  "publisher": "mael",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Aero", "uiTheme": "vs", "path": "./themes/aero-color-theme.json" }
+    ],
+    "iconThemes": [
+      { "id": "aero-vista", "label": "Aero Vista", "path": "./fileicons/aero-vista-icon-theme.json" }
+    ]
+  }
+}
